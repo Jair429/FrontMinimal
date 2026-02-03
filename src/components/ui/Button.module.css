@@ -1,0 +1,85 @@
+.button {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.75rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 120ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.button:hover {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--border) 70%, var(--text) 30%);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--focus),
+    0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.primary:hover {
+  background: color-mix(in srgb, var(--text) 88%, #000 12%);
+  border-color: color-mix(in srgb, var(--text) 88%, #000 12%);
+}
+
+.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.ghost:hover {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  border-color: transparent;
+}
+
+.danger {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.sm {
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+}
+
+.lg {
+  padding: 0.95rem 1.25rem;
+}

@@ -1,0 +1,186 @@
+/* Minimal, modern base inspired by H&M-like cleanliness
+   - Neutral palette
+   - Crisp typography
+   - Subtle borders
+   - Spacious layout
+*/
+
+:root {
+    /* Colors */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #111111;
+    --muted: #6b7280; /* slate-ish */
+    --border: rgba(17, 17, 17, 0.12);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+    /* Brand / accent (keep subtle) */
+    --accent: #111111;
+    --accent-contrast: #ffffff;
+
+    /* Feedback */
+    --danger: #b91c1c;
+    --success: #166534;
+
+    /* Layout */
+    --container: 1160px;
+    --gutter: 20px;
+
+    /* Sticky header sizing (source of truth)
+       NavBar inner height is 64px. Use these variables to offset page content
+       below the sticky navbar so it never gets covered. */
+    --header-height: 64px;
+    --header-safe-gap: 48px;
+
+    /* Radius */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+
+    /* Typography */
+    --font-sans:
+        ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+        "Noto Sans", "Liberation Sans", sans-serif;
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-md: 14px;
+    --text-lg: 16px;
+    --text-xl: 20px;
+
+    /* Spacing */
+    --space-1: 6px;
+    --space-2: 10px;
+    --space-3: 14px;
+    --space-4: 18px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --fast: 140ms;
+    --normal: 220ms;
+
+    /* Controls */
+    --focus: 0 0 0 4px rgba(17, 17, 17, 0.12);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--bg);
+    font-size: var(--text-md);
+    line-height: 1.45;
+
+    /* Do NOT vertically center the whole app.
+       This allows sticky headers to work correctly and pages to scroll normally. */
+    min-height: 100vh;
+}
+
+#root {
+    width: 100%;
+    max-width: var(--container);
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    padding-top: 12px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    background: rgba(17, 17, 17, 0.14);
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hr {
+    height: 1px;
+    background: var(--border);
+    border: 0;
+    margin: var(--space-5) 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: var(--text-xs);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+    border-radius: 8px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

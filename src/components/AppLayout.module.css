@@ -1,0 +1,101 @@
+.root {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* AppLayout.jsx uses `styles.shell`, but the CSS had `.root`.
+   This mismatch prevents layout rules from applying consistently. */
+.shell {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* AppLayout.jsx uses `styles.header` wrapper around the NavBar.
+   NavBar is NOT sticky anymore, so we only need a small visual gap here. */
+.header {
+    margin-bottom: 0;
+}
+
+.main {
+    width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+    margin: 0 auto;
+
+    /* NavBar is in normal flow (not sticky), so keep normal padding. */
+    padding: 22px 0 64px;
+}
+
+.footer {
+    width: min(var(--container), calc(100% - (var(--gutter) * 2)));
+    margin: 0 auto;
+    padding: 22px 0 34px;
+    border-top: 1px solid var(--border);
+}
+
+.footerInner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.footerBrand {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.footerText {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footerLinks {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.footerLink {
+    color: var(--muted);
+    font-size: 12px;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition:
+        background var(--fast) var(--ease),
+        border-color var(--fast) var(--ease),
+        color var(--fast) var(--ease);
+}
+
+.footerLink:hover {
+    background: rgba(17, 17, 17, 0.04);
+    border-color: rgba(17, 17, 17, 0.08);
+    color: color-mix(in srgb, var(--muted) 40%, var(--text));
+    text-decoration: none;
+}
+
+@media (max-width: 760px) {
+    .main {
+        width: min(var(--container), calc(100% - 28px));
+        padding: 18px 0 56px;
+    }
+
+    .footer {
+        width: min(var(--container), calc(100% - 28px));
+    }
+
+    .footerInner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footerLinks {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}

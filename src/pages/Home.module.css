@@ -1,0 +1,241 @@
+/* Home page layout (hero + filters sidebar + main grid)
+   This file is used by Home.jsx via CSS Modules.
+*/
+
+.page {
+    width: 100%;
+    margin: 0 auto;
+
+    /* AppLayout already offsets content below the sticky navbar.
+       Keep only normal page padding here to avoid double top spacing. */
+    padding: 0 0 64px;
+}
+
+/* Hero */
+.hero {
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.heroInner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.heroLeft {
+    display: grid;
+    gap: 8px;
+}
+
+.title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.heroRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ctaLink {
+    font-size: 13px;
+    color: rgba(20, 20, 20, 0.85);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ctaLink:hover {
+    color: rgba(20, 20, 20, 1);
+}
+
+/* Two-column layout: filters + main */
+.content {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+
+    /* Increase spacing so cards don't visually collide with the filter panel */
+    gap: 22px;
+    align-items: start;
+}
+
+/* Filters sidebar */
+.filters {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 14px;
+
+    height: fit-content;
+    position: sticky;
+
+    /* AppLayout already creates the top offset below the sticky navbar,
+       so the sticky sidebar only needs a small normal top offset. */
+    top: 18px;
+}
+
+.filtersHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.filtersTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+
+.filtersMeta {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.fieldGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.applied {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.appliedTitle {
+    font-size: 12px;
+    font-weight: 650;
+    color: rgba(0, 0, 0, 0.75);
+    margin-bottom: 8px;
+}
+
+.appliedChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.appliedEmpty {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* Main */
+.main {
+    min-height: 320px;
+}
+
+/* Catalog grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    /* More vertical space so titles/prices/actions don't look cramped */
+    gap: 22px 16px;
+}
+
+/* Loading / error state boxes */
+.stateBox {
+    border: 1px dashed rgba(0, 0, 0, 0.18);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    padding: 18px;
+}
+
+.stateTitle {
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 6px;
+}
+
+.stateHint {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.stateError {
+    font-size: 13px;
+    color: #b00020;
+    white-space: pre-wrap;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        position: static;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .page {
+        padding: 18px 0 56px;
+    }
+
+    .heroInner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions {
+        justify-content: stretch;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
